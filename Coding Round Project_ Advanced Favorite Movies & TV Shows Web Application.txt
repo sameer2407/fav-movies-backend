@@ -1,0 +1,123 @@
+﻿Coding Round Project: Advanced Favorite Movies & TV Shows Web Application
+Problem Statement
+Design and implement a production-ready, full-stack web application that allows users to manage a list of their favorite movies and TV shows. The app must support all standard CRUD operations, advanced filtering, and search, and should be built with best practices for scalability, maintainability, and security in mind.
+________________
+
+
+Advanced Requirements
+Core Features
+* Add New Entry:
+Add a new movie or TV show with all required fields: Title, Type (Movie/TV Show), Director, Budget, Location, Duration, Year/Time, and other relevant details.
+* Adding this entry will send it to the admin for approval, unless the admin approves an entry it should not be shown to the user.
+* Display Table with Infinite Scroll:
+Display entries in a table with infinite scroll and responsive design.
+* Edit & Delete:
+Users can edit or delete entries created by them, and the admin can edit or delete any entries.
+________________
+
+
+Additional Advanced Features
+1. User Authentication & Authorization
+   * Implement secure login, signup, and logout using JWT tokens (or OAuth2).
+   * Restrict CRUD operations to authenticated users.
+   * Implement at least two roles: admin (full access) and user (can only manage their own entries).
+2. New Entry Approvals
+   * When a user adds a new entry it must show up for admin as waiting for approval.
+   * Unless the admin approves an entry, do not show it for all the users.
+   * A user should be able to see their own entries waiting for approval.
+   * If a entry is not approved then that entry should not be shown to admin or other users besides the user who created that entry
+3. File Uploads & Image Handling
+   * Allow users to upload and display images/posters for each entry.
+   * Store images securely in object storage, generate and display thumbnails.
+   * Validate image size and type on both backend and frontend.
+4. Advanced Filtering, Search, and Sorting
+   * Implement flexible search (by keyword, director, year, type, etc.).
+   * Support multi-column sorting and filtering (e.g., filter by type, director, year range).
+   * Persist filter/sort state in the URL for shareable links.
+5. API Design & Documentation
+   * Design RESTful APIs following best practices (versioning, status codes, error handling).
+   * Document all endpoints using Swagger/OpenAPI (serve docs at /api-docs).
+6. Backend Architecture & Patterns
+   * Use a modular and layered backend structure (controllers, services, repositories).
+   * Implement request validation and error handling middleware.
+   * Use environment variables for configuration (dotenv).
+7. Database & ORM
+   * Use migrations and seed scripts for database setup.
+   * Enforce relational integrity with foreign keys, constraints, and indexes for performance.
+   * Support soft deletes (records are marked as deleted, not removed from DB).
+8. Frontend Architecture & Patterns
+   * Use React Context, Redux, or Zustand for state management.
+   * Implement optimistic UI updates for a smooth user experience.
+   * Use custom React Hooks for reusable logic.
+9. Testing
+   * Write unit and integration tests for both backend (Jest + Supertest) and frontend (React Testing Library + Jest).
+   * Achieve at least 70% code coverage.
+10. DevOps & CI/CD
+   * Provide a Dockerfile and docker-compose.yml for local development (backend, frontend, MySQL).
+   * Set up GitHub Actions (or similar) for automated testing and linting on PR.
+11. Bonus (Optional but Strongly Encouraged)
+   * Implement rate limiting and request logging for backend APIs.
+   * Add dark/light mode toggle on frontend.
+   * Deploy backend and frontend (e.g., Render, Railway, Vercel, Netlify).
+   * Use a cloud database (e.g., PlanetScale, AWS RDS) for deployment.
+   * Add demo credentials and link to a live demo in the README.
+________________
+
+
+Submission Guidelines
+   * Host your code on GitHub or a public git repository.
+   * README must include:
+   * Setup instructions (local & Docker)
+   * Database schema/migration instructions
+   * API documentation link
+   * Testing & CI/CD instructions
+   * Demo credentials, if authentication is implemented
+   * Link to live demo
+Backend Technology Stack
+   * Backend Framework: Node.js with Express
+   * Database: MySQL
+   * ORM: Any (e.g., Prisma, Sequelize, TypeORM)
+   * Schema Validation: Any (e.g., Zod, Joi, Yup)
+________________
+
+
+Evaluation Criteria
+   * Code Quality: Advanced structure, modularity, and maintainability.
+   * Functionality: All core and advanced requirements met.
+   * UI/UX: Usability, responsiveness, and modern UI/UX.
+   * Best Practices: Secure, scalable, and production-ready.
+   * Testing: Good test coverage and automation.
+   * Documentation: Clear and comprehensive.
+________________
+
+
+Sample Table Layout
+
+
+Title
+	Type
+	Director
+	Budget
+	Location
+	Duration
+	Year/Time
+	Image/Poster
+	Actions
+	Inception
+	Movie
+	Nolan
+	$160M
+	LA, Paris
+	148 min
+	2010
+	[img]
+	Edit/Delete
+	Breaking Bad
+	TV Show
+	Gilligan
+	$3M/ep
+	Albuquerque
+	49 min/ep
+	2008-2013
+	[img]
+	Edit/Delete
